@@ -1,0 +1,116 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* Garante NENHUMA barra de rolagem */
+}
+
+body {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #f8fafc;
+}
+
+.main-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+.card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 40px 28px;
+  width: 90%;
+  max-width: 440px;
+  min-height: 340px;
+  background-color: rgba(30, 41, 59, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  background-size: cover;
+  background-position: center;
+}
+
+.question p {
+  font-size: 26px;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-bottom: 28px;
+  line-height: 1.3;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 60px;
+}
+
+.btn-yes, .btn-no {
+  height: 50px;
+  padding: 0 28px;
+  border: none;
+  border-radius: 25px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Animação de crescer e piscar do SIM */
+.btn-yes {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-yes:hover {
+  animation: growAndPulse 0.7s infinite alternate ease-in-out;
+}
+
+@keyframes growAndPulse {
+  0% { transform: scale(1.1); box-shadow: 0 0 15px rgba(16, 185, 129, 0.5); }
+  100% { transform: scale(1.22); box-shadow: 0 0 30px rgba(16, 185, 129, 0.9); }
+}
+
+/* Botão NÃO com deslocamento suave */
+.btn-no {
+  background-color: #bc131b;
+  color: #94a3b8;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  
+  /* Transição suave de movimento */
+  transition: transform 0.25s ease-out, background-color 0.2s ease;
+}
+
+.btn-no:hover {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+.answer {
+  display: none;
+}
+
+.answer p {
+  font-size: 28px;
+  font-weight: 800;
+  color: #34d399;
+  text-shadow: 0 0 12px rgba(52, 211, 153, 0.4);
+}
